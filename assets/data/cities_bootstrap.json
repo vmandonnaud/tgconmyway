@@ -1,0 +1,8 @@
+[
+  {"id":"dakar-sn","name":"Dakar","country":"Senegal","country_iso":"SN","coordinates_center":{"lat":14.7171,"lng":-17.4578},"bbox":{"south_west":{"lat":14.6421,"lng":-17.5353},"north_east":{"lat":14.7921,"lng":-17.3803}},"is_seed":true},
+  {"id":"nairobi-ke","name":"Nairobi","country":"Kenya","country_iso":"KE","coordinates_center":{"lat":-1.2697,"lng":36.8819},"bbox":{"south_west":{"lat":-1.3697,"lng":36.6819},"north_east":{"lat":-1.1697,"lng":37.0819}},"is_seed":true},
+  {"id":"accra-gh","name":"Accra","country":"Ghana","country_iso":"GH","coordinates_center":{"lat":5.6098,"lng":-0.0691},"bbox":{"south_west":{"lat":5.5098,"lng":-0.2691},"north_east":{"lat":5.7098,"lng":0.1309}},"is_seed":true},
+  {"id":"paris-fr","name":"Paris","country":"France","country_iso":"FR","coordinates_center":{"lat":48.8656,"lng":2.3241},"bbox":{"south_west":{"lat":48.8156,"lng":2.2241},"north_east":{"lat":48.9156,"lng":2.4241}},"is_seed":true},
+  {"id":"newyork-us","name":"New York","country":"United States","country_iso":"US","coordinates_center":{"lat":40.75,"lng":-73.975},"bbox":{"south_west":{"lat":40.65,"lng":-74.1},"north_east":{"lat":40.85,"lng":-73.85}},"is_seed":true},
+  {"id":"geneva-ch","name":"Geneva","country":"Switzerland","country_iso":"CH","coordinates_center":{"lat":46.2148,"lng":6.1888},"bbox":{"south_west":{"lat":46.1648,"lng":6.0888},"north_east":{"lat":46.2648,"lng":6.2888}},"is_seed":true}
+]

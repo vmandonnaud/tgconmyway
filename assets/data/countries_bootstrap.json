@@ -1,0 +1,1562 @@
+[
+  {
+    "iso": "AF",
+    "name": "Afghanistan",
+    "flag": "🇦🇫",
+    "capital_name": "Kabul",
+    "capital_lat": 34.52,
+    "capital_lng": 69.18
+  },
+  {
+    "iso": "AL",
+    "name": "Albania",
+    "flag": "🇦🇱",
+    "capital_name": "Tirana",
+    "capital_lat": 41.32,
+    "capital_lng": 19.82
+  },
+  {
+    "iso": "DZ",
+    "name": "Algeria",
+    "flag": "🇩🇿",
+    "capital_name": "Algiers",
+    "capital_lat": 36.75,
+    "capital_lng": 3.05
+  },
+  {
+    "iso": "AD",
+    "name": "Andorra",
+    "flag": "🇦🇩",
+    "capital_name": "Andorra la Vella",
+    "capital_lat": 42.5,
+    "capital_lng": 1.52
+  },
+  {
+    "iso": "AO",
+    "name": "Angola",
+    "flag": "🇦🇴",
+    "capital_name": "Luanda",
+    "capital_lat": -8.83,
+    "capital_lng": 13.22
+  },
+  {
+    "iso": "AG",
+    "name": "Antigua and Barbuda",
+    "flag": "🇦🇬",
+    "capital_name": "Saint John's",
+    "capital_lat": 17.12,
+    "capital_lng": -61.85
+  },
+  {
+    "iso": "AR",
+    "name": "Argentina",
+    "flag": "🇦🇷",
+    "capital_name": "Buenos Aires",
+    "capital_lat": -34.58,
+    "capital_lng": -58.67
+  },
+  {
+    "iso": "AM",
+    "name": "Armenia",
+    "flag": "🇦🇲",
+    "capital_name": "Yerevan",
+    "capital_lat": 40.17,
+    "capital_lng": 44.5
+  },
+  {
+    "iso": "AU",
+    "name": "Australia",
+    "flag": "🇦🇺",
+    "capital_name": "Canberra",
+    "capital_lat": -35.27,
+    "capital_lng": 149.13
+  },
+  {
+    "iso": "AT",
+    "name": "Austria",
+    "flag": "🇦🇹",
+    "capital_name": "Vienna",
+    "capital_lat": 48.2,
+    "capital_lng": 16.37
+  },
+  {
+    "iso": "AZ",
+    "name": "Azerbaijan",
+    "flag": "🇦🇿",
+    "capital_name": "Baku",
+    "capital_lat": 40.38,
+    "capital_lng": 49.87
+  },
+  {
+    "iso": "BS",
+    "name": "Bahamas",
+    "flag": "🇧🇸",
+    "capital_name": "Nassau",
+    "capital_lat": 25.08,
+    "capital_lng": -77.35
+  },
+  {
+    "iso": "BH",
+    "name": "Bahrain",
+    "flag": "🇧🇭",
+    "capital_name": "Manama",
+    "capital_lat": 26.23,
+    "capital_lng": 50.57
+  },
+  {
+    "iso": "BD",
+    "name": "Bangladesh",
+    "flag": "🇧🇩",
+    "capital_name": "Dhaka",
+    "capital_lat": 23.72,
+    "capital_lng": 90.4
+  },
+  {
+    "iso": "BB",
+    "name": "Barbados",
+    "flag": "🇧🇧",
+    "capital_name": "Bridgetown",
+    "capital_lat": 13.1,
+    "capital_lng": -59.62
+  },
+  {
+    "iso": "BY",
+    "name": "Belarus",
+    "flag": "🇧🇾",
+    "capital_name": "Minsk",
+    "capital_lat": 53.9,
+    "capital_lng": 27.57
+  },
+  {
+    "iso": "BE",
+    "name": "Belgium",
+    "flag": "🇧🇪",
+    "capital_name": "Brussels",
+    "capital_lat": 50.83,
+    "capital_lng": 4.33
+  },
+  {
+    "iso": "BZ",
+    "name": "Belize",
+    "flag": "🇧🇿",
+    "capital_name": "Belmopan",
+    "capital_lat": 17.25,
+    "capital_lng": -88.77
+  },
+  {
+    "iso": "BJ",
+    "name": "Benin",
+    "flag": "🇧🇯",
+    "capital_name": "Porto-Novo",
+    "capital_lat": 6.48,
+    "capital_lng": 2.62
+  },
+  {
+    "iso": "BT",
+    "name": "Bhutan",
+    "flag": "🇧🇹",
+    "capital_name": "Thimphu",
+    "capital_lat": 27.47,
+    "capital_lng": 89.63
+  },
+  {
+    "iso": "BO",
+    "name": "Bolivia",
+    "flag": "🇧🇴",
+    "capital_name": "Sucre",
+    "capital_lat": -19.02,
+    "capital_lng": -65.26
+  },
+  {
+    "iso": "BA",
+    "name": "Bosnia and Herzegovina",
+    "flag": "🇧🇦",
+    "capital_name": "Sarajevo",
+    "capital_lat": 43.87,
+    "capital_lng": 18.42
+  },
+  {
+    "iso": "BW",
+    "name": "Botswana",
+    "flag": "🇧🇼",
+    "capital_name": "Gaborone",
+    "capital_lat": -24.63,
+    "capital_lng": 25.9
+  },
+  {
+    "iso": "BR",
+    "name": "Brazil",
+    "flag": "🇧🇷",
+    "capital_name": "Brasília",
+    "capital_lat": -15.79,
+    "capital_lng": -47.88
+  },
+  {
+    "iso": "BN",
+    "name": "Brunei",
+    "flag": "🇧🇳",
+    "capital_name": "Bandar Seri Begawan",
+    "capital_lat": 4.88,
+    "capital_lng": 114.93
+  },
+  {
+    "iso": "BG",
+    "name": "Bulgaria",
+    "flag": "🇧🇬",
+    "capital_name": "Sofia",
+    "capital_lat": 42.68,
+    "capital_lng": 23.32
+  },
+  {
+    "iso": "BF",
+    "name": "Burkina Faso",
+    "flag": "🇧🇫",
+    "capital_name": "Ouagadougou",
+    "capital_lat": 12.37,
+    "capital_lng": -1.52
+  },
+  {
+    "iso": "BI",
+    "name": "Burundi",
+    "flag": "🇧🇮",
+    "capital_name": "Gitega",
+    "capital_lat": -3.43,
+    "capital_lng": 29.93
+  },
+  {
+    "iso": "CV",
+    "name": "Cabo Verde",
+    "flag": "🇨🇻",
+    "capital_name": "Praia",
+    "capital_lat": 14.92,
+    "capital_lng": -23.52
+  },
+  {
+    "iso": "KH",
+    "name": "Cambodia",
+    "flag": "🇰🇭",
+    "capital_name": "Phnom Penh",
+    "capital_lat": 11.55,
+    "capital_lng": 104.92
+  },
+  {
+    "iso": "CM",
+    "name": "Cameroon",
+    "flag": "🇨🇲",
+    "capital_name": "Yaoundé",
+    "capital_lat": 3.85,
+    "capital_lng": 11.5
+  },
+  {
+    "iso": "CA",
+    "name": "Canada",
+    "flag": "🇨🇦",
+    "capital_name": "Ottawa",
+    "capital_lat": 45.42,
+    "capital_lng": -75.7
+  },
+  {
+    "iso": "CF",
+    "name": "Central African Republic",
+    "flag": "🇨🇫",
+    "capital_name": "Bangui",
+    "capital_lat": 4.37,
+    "capital_lng": 18.58
+  },
+  {
+    "iso": "TD",
+    "name": "Chad",
+    "flag": "🇹🇩",
+    "capital_name": "N'Djamena",
+    "capital_lat": 12.1,
+    "capital_lng": 15.03
+  },
+  {
+    "iso": "CL",
+    "name": "Chile",
+    "flag": "🇨🇱",
+    "capital_name": "Santiago",
+    "capital_lat": -33.45,
+    "capital_lng": -70.67
+  },
+  {
+    "iso": "CN",
+    "name": "China",
+    "flag": "🇨🇳",
+    "capital_name": "Beijing",
+    "capital_lat": 39.92,
+    "capital_lng": 116.38
+  },
+  {
+    "iso": "CO",
+    "name": "Colombia",
+    "flag": "🇨🇴",
+    "capital_name": "Bogotá",
+    "capital_lat": 4.71,
+    "capital_lng": -74.07
+  },
+  {
+    "iso": "KM",
+    "name": "Comoros",
+    "flag": "🇰🇲",
+    "capital_name": "Moroni",
+    "capital_lat": -11.7,
+    "capital_lng": 43.23
+  },
+  {
+    "iso": "CR",
+    "name": "Costa Rica",
+    "flag": "🇨🇷",
+    "capital_name": "San José",
+    "capital_lat": 9.93,
+    "capital_lng": -84.09
+  },
+  {
+    "iso": "CI",
+    "name": "Côte d'Ivoire",
+    "flag": "🇨🇮",
+    "capital_name": "Yamoussoukro",
+    "capital_lat": 6.82,
+    "capital_lng": -5.27
+  },
+  {
+    "iso": "HR",
+    "name": "Croatia",
+    "flag": "🇭🇷",
+    "capital_name": "Zagreb",
+    "capital_lat": 45.8,
+    "capital_lng": 16
+  },
+  {
+    "iso": "CU",
+    "name": "Cuba",
+    "flag": "🇨🇺",
+    "capital_name": "Havana",
+    "capital_lat": 23.12,
+    "capital_lng": -82.35
+  },
+  {
+    "iso": "CY",
+    "name": "Cyprus",
+    "flag": "🇨🇾",
+    "capital_name": "Nicosia",
+    "capital_lat": 35.17,
+    "capital_lng": 33.37
+  },
+  {
+    "iso": "CZ",
+    "name": "Czechia",
+    "flag": "🇨🇿",
+    "capital_name": "Prague",
+    "capital_lat": 50.08,
+    "capital_lng": 14.47
+  },
+  {
+    "iso": "CD",
+    "name": "Democratic Republic of the Congo",
+    "flag": "🇨🇩",
+    "capital_name": "Kinshasa",
+    "capital_lat": -4.32,
+    "capital_lng": 15.3
+  },
+  {
+    "iso": "DK",
+    "name": "Denmark",
+    "flag": "🇩🇰",
+    "capital_name": "Copenhagen",
+    "capital_lat": 55.67,
+    "capital_lng": 12.58
+  },
+  {
+    "iso": "DJ",
+    "name": "Djibouti",
+    "flag": "🇩🇯",
+    "capital_name": "Djibouti",
+    "capital_lat": 11.58,
+    "capital_lng": 43.15
+  },
+  {
+    "iso": "DM",
+    "name": "Dominica",
+    "flag": "🇩🇲",
+    "capital_name": "Roseau",
+    "capital_lat": 15.3,
+    "capital_lng": -61.4
+  },
+  {
+    "iso": "DO",
+    "name": "Dominican Republic",
+    "flag": "🇩🇴",
+    "capital_name": "Santo Domingo",
+    "capital_lat": 18.47,
+    "capital_lng": -69.9
+  },
+  {
+    "iso": "EC",
+    "name": "Ecuador",
+    "flag": "🇪🇨",
+    "capital_name": "Quito",
+    "capital_lat": -0.22,
+    "capital_lng": -78.5
+  },
+  {
+    "iso": "EG",
+    "name": "Egypt",
+    "flag": "🇪🇬",
+    "capital_name": "Cairo",
+    "capital_lat": 30.05,
+    "capital_lng": 31.25
+  },
+  {
+    "iso": "SV",
+    "name": "El Salvador",
+    "flag": "🇸🇻",
+    "capital_name": "San Salvador",
+    "capital_lat": 13.7,
+    "capital_lng": -89.2
+  },
+  {
+    "iso": "GQ",
+    "name": "Equatorial Guinea",
+    "flag": "🇬🇶",
+    "capital_name": "Ciudad de la Paz",
+    "capital_lat": 1.35,
+    "capital_lng": 10.49
+  },
+  {
+    "iso": "ER",
+    "name": "Eritrea",
+    "flag": "🇪🇷",
+    "capital_name": "Asmara",
+    "capital_lat": 15.33,
+    "capital_lng": 38.93
+  },
+  {
+    "iso": "EE",
+    "name": "Estonia",
+    "flag": "🇪🇪",
+    "capital_name": "Tallinn",
+    "capital_lat": 59.43,
+    "capital_lng": 24.72
+  },
+  {
+    "iso": "SZ",
+    "name": "Eswatini",
+    "flag": "🇸🇿",
+    "capital_name": "Mbabane",
+    "capital_lat": -26.32,
+    "capital_lng": 31.13
+  },
+  {
+    "iso": "ET",
+    "name": "Ethiopia",
+    "flag": "🇪🇹",
+    "capital_name": "Addis Ababa",
+    "capital_lat": 9.03,
+    "capital_lng": 38.7
+  },
+  {
+    "iso": "FJ",
+    "name": "Fiji",
+    "flag": "🇫🇯",
+    "capital_name": "Suva",
+    "capital_lat": -18.13,
+    "capital_lng": 178.42
+  },
+  {
+    "iso": "FI",
+    "name": "Finland",
+    "flag": "🇫🇮",
+    "capital_name": "Helsinki",
+    "capital_lat": 60.17,
+    "capital_lng": 24.93
+  },
+  {
+    "iso": "FR",
+    "name": "France",
+    "flag": "🇫🇷",
+    "capital_name": "Paris",
+    "capital_lat": 48.87,
+    "capital_lng": 2.33
+  },
+  {
+    "iso": "GA",
+    "name": "Gabon",
+    "flag": "🇬🇦",
+    "capital_name": "Libreville",
+    "capital_lat": 0.38,
+    "capital_lng": 9.45
+  },
+  {
+    "iso": "GM",
+    "name": "Gambia",
+    "flag": "🇬🇲",
+    "capital_name": "Banjul",
+    "capital_lat": 13.45,
+    "capital_lng": -16.57
+  },
+  {
+    "iso": "GE",
+    "name": "Georgia",
+    "flag": "🇬🇪",
+    "capital_name": "Tbilisi",
+    "capital_lat": 41.68,
+    "capital_lng": 44.83
+  },
+  {
+    "iso": "DE",
+    "name": "Germany",
+    "flag": "🇩🇪",
+    "capital_name": "Berlin",
+    "capital_lat": 52.52,
+    "capital_lng": 13.4
+  },
+  {
+    "iso": "GH",
+    "name": "Ghana",
+    "flag": "🇬🇭",
+    "capital_name": "Accra",
+    "capital_lat": 5.55,
+    "capital_lng": -0.22
+  },
+  {
+    "iso": "GR",
+    "name": "Greece",
+    "flag": "🇬🇷",
+    "capital_name": "Athens",
+    "capital_lat": 37.98,
+    "capital_lng": 23.73
+  },
+  {
+    "iso": "GD",
+    "name": "Grenada",
+    "flag": "🇬🇩",
+    "capital_name": "St. George's",
+    "capital_lat": 32.38,
+    "capital_lng": -64.68
+  },
+  {
+    "iso": "GT",
+    "name": "Guatemala",
+    "flag": "🇬🇹",
+    "capital_name": "Guatemala City",
+    "capital_lat": 14.62,
+    "capital_lng": -90.52
+  },
+  {
+    "iso": "GN",
+    "name": "Guinea",
+    "flag": "🇬🇳",
+    "capital_name": "Conakry",
+    "capital_lat": 9.5,
+    "capital_lng": -13.7
+  },
+  {
+    "iso": "GW",
+    "name": "Guinea-Bissau",
+    "flag": "🇬🇼",
+    "capital_name": "Bissau",
+    "capital_lat": 11.85,
+    "capital_lng": -15.58
+  },
+  {
+    "iso": "GY",
+    "name": "Guyana",
+    "flag": "🇬🇾",
+    "capital_name": "Georgetown",
+    "capital_lat": 6.8,
+    "capital_lng": -58.15
+  },
+  {
+    "iso": "HT",
+    "name": "Haiti",
+    "flag": "🇭🇹",
+    "capital_name": "Port-au-Prince",
+    "capital_lat": 18.53,
+    "capital_lng": -72.33
+  },
+  {
+    "iso": "HN",
+    "name": "Honduras",
+    "flag": "🇭🇳",
+    "capital_name": "Tegucigalpa",
+    "capital_lat": 14.1,
+    "capital_lng": -87.22
+  },
+  {
+    "iso": "HU",
+    "name": "Hungary",
+    "flag": "🇭🇺",
+    "capital_name": "Budapest",
+    "capital_lat": 47.5,
+    "capital_lng": 19.08
+  },
+  {
+    "iso": "IS",
+    "name": "Iceland",
+    "flag": "🇮🇸",
+    "capital_name": "Reykjavik",
+    "capital_lat": 64.15,
+    "capital_lng": -21.95
+  },
+  {
+    "iso": "IN",
+    "name": "India",
+    "flag": "🇮🇳",
+    "capital_name": "New Delhi",
+    "capital_lat": 28.6,
+    "capital_lng": 77.2
+  },
+  {
+    "iso": "ID",
+    "name": "Indonesia",
+    "flag": "🇮🇩",
+    "capital_name": "Jakarta",
+    "capital_lat": -6.17,
+    "capital_lng": 106.82
+  },
+  {
+    "iso": "IR",
+    "name": "Iran",
+    "flag": "🇮🇷",
+    "capital_name": "Tehran",
+    "capital_lat": 35.7,
+    "capital_lng": 51.42
+  },
+  {
+    "iso": "IQ",
+    "name": "Iraq",
+    "flag": "🇮🇶",
+    "capital_name": "Baghdad",
+    "capital_lat": 33.33,
+    "capital_lng": 44.4
+  },
+  {
+    "iso": "IE",
+    "name": "Ireland",
+    "flag": "🇮🇪",
+    "capital_name": "Dublin",
+    "capital_lat": 53.32,
+    "capital_lng": -6.23
+  },
+  {
+    "iso": "IL",
+    "name": "Israel",
+    "flag": "🇮🇱",
+    "capital_name": "Jerusalem",
+    "capital_lat": 31.77,
+    "capital_lng": 35.23
+  },
+  {
+    "iso": "IT",
+    "name": "Italy",
+    "flag": "🇮🇹",
+    "capital_name": "Rome",
+    "capital_lat": 41.9,
+    "capital_lng": 12.48
+  },
+  {
+    "iso": "JM",
+    "name": "Jamaica",
+    "flag": "🇯🇲",
+    "capital_name": "Kingston",
+    "capital_lat": 17.99702,
+    "capital_lng": -76.79358
+  },
+  {
+    "iso": "JP",
+    "name": "Japan",
+    "flag": "🇯🇵",
+    "capital_name": "Tokyo",
+    "capital_lat": 35.68,
+    "capital_lng": 139.75
+  },
+  {
+    "iso": "JO",
+    "name": "Jordan",
+    "flag": "🇯🇴",
+    "capital_name": "Amman",
+    "capital_lat": 31.95,
+    "capital_lng": 35.93
+  },
+  {
+    "iso": "KZ",
+    "name": "Kazakhstan",
+    "flag": "🇰🇿",
+    "capital_name": "Astana",
+    "capital_lat": 51.16,
+    "capital_lng": 71.45
+  },
+  {
+    "iso": "KE",
+    "name": "Kenya",
+    "flag": "🇰🇪",
+    "capital_name": "Nairobi",
+    "capital_lat": -1.28,
+    "capital_lng": 36.82
+  },
+  {
+    "iso": "KI",
+    "name": "Kiribati",
+    "flag": "🇰🇮",
+    "capital_name": "South Tarawa",
+    "capital_lat": 1.33,
+    "capital_lng": 172.98
+  },
+  {
+    "iso": "KW",
+    "name": "Kuwait",
+    "flag": "🇰🇼",
+    "capital_name": "Kuwait City",
+    "capital_lat": 29.37,
+    "capital_lng": 47.97
+  },
+  {
+    "iso": "KG",
+    "name": "Kyrgyzstan",
+    "flag": "🇰🇬",
+    "capital_name": "Bishkek",
+    "capital_lat": 42.87,
+    "capital_lng": 74.6
+  },
+  {
+    "iso": "LA",
+    "name": "Laos",
+    "flag": "🇱🇦",
+    "capital_name": "Vientiane",
+    "capital_lat": 17.97,
+    "capital_lng": 102.6
+  },
+  {
+    "iso": "LV",
+    "name": "Latvia",
+    "flag": "🇱🇻",
+    "capital_name": "Riga",
+    "capital_lat": 56.95,
+    "capital_lng": 24.1
+  },
+  {
+    "iso": "LB",
+    "name": "Lebanon",
+    "flag": "🇱🇧",
+    "capital_name": "Beirut",
+    "capital_lat": 33.87,
+    "capital_lng": 35.5
+  },
+  {
+    "iso": "LS",
+    "name": "Lesotho",
+    "flag": "🇱🇸",
+    "capital_name": "Maseru",
+    "capital_lat": -29.32,
+    "capital_lng": 27.48
+  },
+  {
+    "iso": "LR",
+    "name": "Liberia",
+    "flag": "🇱🇷",
+    "capital_name": "Monrovia",
+    "capital_lat": 6.3,
+    "capital_lng": -10.8
+  },
+  {
+    "iso": "LY",
+    "name": "Libya",
+    "flag": "🇱🇾",
+    "capital_name": "Tripoli",
+    "capital_lat": 32.88,
+    "capital_lng": 13.17
+  },
+  {
+    "iso": "LI",
+    "name": "Liechtenstein",
+    "flag": "🇱🇮",
+    "capital_name": "Vaduz",
+    "capital_lat": 47.13,
+    "capital_lng": 9.52
+  },
+  {
+    "iso": "LT",
+    "name": "Lithuania",
+    "flag": "🇱🇹",
+    "capital_name": "Vilnius",
+    "capital_lat": 54.68,
+    "capital_lng": 25.32
+  },
+  {
+    "iso": "LU",
+    "name": "Luxembourg",
+    "flag": "🇱🇺",
+    "capital_name": "Luxembourg",
+    "capital_lat": 49.6,
+    "capital_lng": 6.12
+  },
+  {
+    "iso": "MG",
+    "name": "Madagascar",
+    "flag": "🇲🇬",
+    "capital_name": "Antananarivo",
+    "capital_lat": -18.92,
+    "capital_lng": 47.52
+  },
+  {
+    "iso": "MW",
+    "name": "Malawi",
+    "flag": "🇲🇼",
+    "capital_name": "Lilongwe",
+    "capital_lat": -13.97,
+    "capital_lng": 33.78
+  },
+  {
+    "iso": "MY",
+    "name": "Malaysia",
+    "flag": "🇲🇾",
+    "capital_name": "Kuala Lumpur",
+    "capital_lat": 3.17,
+    "capital_lng": 101.7
+  },
+  {
+    "iso": "MV",
+    "name": "Maldives",
+    "flag": "🇲🇻",
+    "capital_name": "Malé",
+    "capital_lat": 4.17,
+    "capital_lng": 73.51
+  },
+  {
+    "iso": "ML",
+    "name": "Mali",
+    "flag": "🇲🇱",
+    "capital_name": "Bamako",
+    "capital_lat": 12.65,
+    "capital_lng": -8
+  },
+  {
+    "iso": "MT",
+    "name": "Malta",
+    "flag": "🇲🇹",
+    "capital_name": "Valletta",
+    "capital_lat": 35.88,
+    "capital_lng": 14.5
+  },
+  {
+    "iso": "MH",
+    "name": "Marshall Islands",
+    "flag": "🇲🇭",
+    "capital_name": "Majuro",
+    "capital_lat": 7.1,
+    "capital_lng": 171.38
+  },
+  {
+    "iso": "MR",
+    "name": "Mauritania",
+    "flag": "🇲🇷",
+    "capital_name": "Nouakchott",
+    "capital_lat": 18.07,
+    "capital_lng": -15.97
+  },
+  {
+    "iso": "MU",
+    "name": "Mauritius",
+    "flag": "🇲🇺",
+    "capital_name": "Port Louis",
+    "capital_lat": -20.15,
+    "capital_lng": 57.48
+  },
+  {
+    "iso": "MX",
+    "name": "Mexico",
+    "flag": "🇲🇽",
+    "capital_name": "Mexico City",
+    "capital_lat": 19.43,
+    "capital_lng": -99.13
+  },
+  {
+    "iso": "FM",
+    "name": "Micronesia",
+    "flag": "🇫🇲",
+    "capital_name": "Palikir",
+    "capital_lat": 6.92,
+    "capital_lng": 158.15
+  },
+  {
+    "iso": "MD",
+    "name": "Moldova",
+    "flag": "🇲🇩",
+    "capital_name": "Chișinău",
+    "capital_lat": 47.01,
+    "capital_lng": 28.9
+  },
+  {
+    "iso": "MC",
+    "name": "Monaco",
+    "flag": "🇲🇨",
+    "capital_name": "Monaco",
+    "capital_lat": 43.73,
+    "capital_lng": 7.42
+  },
+  {
+    "iso": "MN",
+    "name": "Mongolia",
+    "flag": "🇲🇳",
+    "capital_name": "Ulan Bator",
+    "capital_lat": 47.92,
+    "capital_lng": 106.91
+  },
+  {
+    "iso": "ME",
+    "name": "Montenegro",
+    "flag": "🇲🇪",
+    "capital_name": "Podgorica",
+    "capital_lat": 42.43,
+    "capital_lng": 19.27
+  },
+  {
+    "iso": "MA",
+    "name": "Morocco",
+    "flag": "🇲🇦",
+    "capital_name": "Rabat",
+    "capital_lat": 34.02,
+    "capital_lng": -6.82
+  },
+  {
+    "iso": "MZ",
+    "name": "Mozambique",
+    "flag": "🇲🇿",
+    "capital_name": "Maputo",
+    "capital_lat": -25.95,
+    "capital_lng": 32.58
+  },
+  {
+    "iso": "MM",
+    "name": "Myanmar",
+    "flag": "🇲🇲",
+    "capital_name": "Naypyidaw",
+    "capital_lat": 19.76,
+    "capital_lng": 96.07
+  },
+  {
+    "iso": "NA",
+    "name": "Namibia",
+    "flag": "🇳🇦",
+    "capital_name": "Windhoek",
+    "capital_lat": -22.57,
+    "capital_lng": 17.08
+  },
+  {
+    "iso": "NR",
+    "name": "Nauru",
+    "flag": "🇳🇷",
+    "capital_name": "Yaren",
+    "capital_lat": -0.55,
+    "capital_lng": 166.92
+  },
+  {
+    "iso": "NP",
+    "name": "Nepal",
+    "flag": "🇳🇵",
+    "capital_name": "Kathmandu",
+    "capital_lat": 27.72,
+    "capital_lng": 85.32
+  },
+  {
+    "iso": "NL",
+    "name": "Netherlands",
+    "flag": "🇳🇱",
+    "capital_name": "Amsterdam",
+    "capital_lat": 52.35,
+    "capital_lng": 4.92
+  },
+  {
+    "iso": "NZ",
+    "name": "New Zealand",
+    "flag": "🇳🇿",
+    "capital_name": "Wellington",
+    "capital_lat": -41.3,
+    "capital_lng": 174.78
+  },
+  {
+    "iso": "NI",
+    "name": "Nicaragua",
+    "flag": "🇳🇮",
+    "capital_name": "Managua",
+    "capital_lat": 12.13,
+    "capital_lng": -86.25
+  },
+  {
+    "iso": "NE",
+    "name": "Niger",
+    "flag": "🇳🇪",
+    "capital_name": "Niamey",
+    "capital_lat": 13.52,
+    "capital_lng": 2.12
+  },
+  {
+    "iso": "NG",
+    "name": "Nigeria",
+    "flag": "🇳🇬",
+    "capital_name": "Abuja",
+    "capital_lat": 9.08,
+    "capital_lng": 7.53
+  },
+  {
+    "iso": "KP",
+    "name": "North Korea",
+    "flag": "🇰🇵",
+    "capital_name": "Pyongyang",
+    "capital_lat": 39.02,
+    "capital_lng": 125.75
+  },
+  {
+    "iso": "MK",
+    "name": "North Macedonia",
+    "flag": "🇲🇰",
+    "capital_name": "Skopje",
+    "capital_lat": 42,
+    "capital_lng": 21.43
+  },
+  {
+    "iso": "NO",
+    "name": "Norway",
+    "flag": "🇳🇴",
+    "capital_name": "Oslo",
+    "capital_lat": 59.92,
+    "capital_lng": 10.75
+  },
+  {
+    "iso": "OM",
+    "name": "Oman",
+    "flag": "🇴🇲",
+    "capital_name": "Muscat",
+    "capital_lat": 23.62,
+    "capital_lng": 58.58
+  },
+  {
+    "iso": "PK",
+    "name": "Pakistan",
+    "flag": "🇵🇰",
+    "capital_name": "Islamabad",
+    "capital_lat": 33.68,
+    "capital_lng": 73.05
+  },
+  {
+    "iso": "PW",
+    "name": "Palau",
+    "flag": "🇵🇼",
+    "capital_name": "Ngerulmud",
+    "capital_lat": 7.5,
+    "capital_lng": 134.62
+  },
+  {
+    "iso": "PS",
+    "name": "Palestine",
+    "flag": "🇵🇸",
+    "capital_name": "Ramallah",
+    "capital_lat": 31.9,
+    "capital_lng": 35.2
+  },
+  {
+    "iso": "PA",
+    "name": "Panama",
+    "flag": "🇵🇦",
+    "capital_name": "Panama City",
+    "capital_lat": 8.97,
+    "capital_lng": -79.53
+  },
+  {
+    "iso": "PG",
+    "name": "Papua New Guinea",
+    "flag": "🇵🇬",
+    "capital_name": "Port Moresby",
+    "capital_lat": -9.45,
+    "capital_lng": 147.18
+  },
+  {
+    "iso": "PY",
+    "name": "Paraguay",
+    "flag": "🇵🇾",
+    "capital_name": "Asunción",
+    "capital_lat": -25.28,
+    "capital_lng": -57.57
+  },
+  {
+    "iso": "PE",
+    "name": "Peru",
+    "flag": "🇵🇪",
+    "capital_name": "Lima",
+    "capital_lat": -12.05,
+    "capital_lng": -77.05
+  },
+  {
+    "iso": "PH",
+    "name": "Philippines",
+    "flag": "🇵🇭",
+    "capital_name": "Manila",
+    "capital_lat": 14.6,
+    "capital_lng": 120.97
+  },
+  {
+    "iso": "PL",
+    "name": "Poland",
+    "flag": "🇵🇱",
+    "capital_name": "Warsaw",
+    "capital_lat": 52.25,
+    "capital_lng": 21
+  },
+  {
+    "iso": "PT",
+    "name": "Portugal",
+    "flag": "🇵🇹",
+    "capital_name": "Lisbon",
+    "capital_lat": 38.72,
+    "capital_lng": -9.13
+  },
+  {
+    "iso": "QA",
+    "name": "Qatar",
+    "flag": "🇶🇦",
+    "capital_name": "Doha",
+    "capital_lat": 25.28,
+    "capital_lng": 51.53
+  },
+  {
+    "iso": "CG",
+    "name": "Republic of the Congo",
+    "flag": "🇨🇬",
+    "capital_name": "Brazzaville",
+    "capital_lat": -4.25,
+    "capital_lng": 15.28
+  },
+  {
+    "iso": "RO",
+    "name": "Romania",
+    "flag": "🇷🇴",
+    "capital_name": "Bucharest",
+    "capital_lat": 44.43,
+    "capital_lng": 26.1
+  },
+  {
+    "iso": "RU",
+    "name": "Russia",
+    "flag": "🇷🇺",
+    "capital_name": "Moscow",
+    "capital_lat": 55.75,
+    "capital_lng": 37.6
+  },
+  {
+    "iso": "RW",
+    "name": "Rwanda",
+    "flag": "🇷🇼",
+    "capital_name": "Kigali",
+    "capital_lat": -1.95,
+    "capital_lng": 30.05
+  },
+  {
+    "iso": "KN",
+    "name": "Saint Kitts and Nevis",
+    "flag": "🇰🇳",
+    "capital_name": "Basseterre",
+    "capital_lat": 17.3,
+    "capital_lng": -62.72
+  },
+  {
+    "iso": "LC",
+    "name": "Saint Lucia",
+    "flag": "🇱🇨",
+    "capital_name": "Castries",
+    "capital_lat": 14,
+    "capital_lng": -61
+  },
+  {
+    "iso": "VC",
+    "name": "Saint Vincent and the Grenadines",
+    "flag": "🇻🇨",
+    "capital_name": "Kingstown",
+    "capital_lat": 13.13,
+    "capital_lng": -61.22
+  },
+  {
+    "iso": "WS",
+    "name": "Samoa",
+    "flag": "🇼🇸",
+    "capital_name": "Apia",
+    "capital_lat": -13.82,
+    "capital_lng": -171.77
+  },
+  {
+    "iso": "SM",
+    "name": "San Marino",
+    "flag": "🇸🇲",
+    "capital_name": "City of San Marino",
+    "capital_lat": 43.94,
+    "capital_lng": 12.45
+  },
+  {
+    "iso": "ST",
+    "name": "São Tomé and Príncipe",
+    "flag": "🇸🇹",
+    "capital_name": "São Tomé",
+    "capital_lat": 0.34,
+    "capital_lng": 6.73
+  },
+  {
+    "iso": "SA",
+    "name": "Saudi Arabia",
+    "flag": "🇸🇦",
+    "capital_name": "Riyadh",
+    "capital_lat": 24.65,
+    "capital_lng": 46.7
+  },
+  {
+    "iso": "SN",
+    "name": "Senegal",
+    "flag": "🇸🇳",
+    "capital_name": "Dakar",
+    "capital_lat": 14.73,
+    "capital_lng": -17.63
+  },
+  {
+    "iso": "RS",
+    "name": "Serbia",
+    "flag": "🇷🇸",
+    "capital_name": "Belgrade",
+    "capital_lat": 44.83,
+    "capital_lng": 20.5
+  },
+  {
+    "iso": "SC",
+    "name": "Seychelles",
+    "flag": "🇸🇨",
+    "capital_name": "Victoria",
+    "capital_lat": -4.62,
+    "capital_lng": 55.45
+  },
+  {
+    "iso": "SL",
+    "name": "Sierra Leone",
+    "flag": "🇸🇱",
+    "capital_name": "Freetown",
+    "capital_lat": 8.48,
+    "capital_lng": -13.23
+  },
+  {
+    "iso": "SG",
+    "name": "Singapore",
+    "flag": "🇸🇬",
+    "capital_name": "Singapore",
+    "capital_lat": 1.28,
+    "capital_lng": 103.85
+  },
+  {
+    "iso": "SK",
+    "name": "Slovakia",
+    "flag": "🇸🇰",
+    "capital_name": "Bratislava",
+    "capital_lat": 48.15,
+    "capital_lng": 17.12
+  },
+  {
+    "iso": "SI",
+    "name": "Slovenia",
+    "flag": "🇸🇮",
+    "capital_name": "Ljubljana",
+    "capital_lat": 46.05,
+    "capital_lng": 14.52
+  },
+  {
+    "iso": "SB",
+    "name": "Solomon Islands",
+    "flag": "🇸🇧",
+    "capital_name": "Honiara",
+    "capital_lat": -9.43,
+    "capital_lng": 159.95
+  },
+  {
+    "iso": "SO",
+    "name": "Somalia",
+    "flag": "🇸🇴",
+    "capital_name": "Mogadishu",
+    "capital_lat": 2.07,
+    "capital_lng": 45.33
+  },
+  {
+    "iso": "ZA",
+    "name": "South Africa",
+    "flag": "🇿🇦",
+    "capital_name": "Pretoria",
+    "capital_lat": -25.7,
+    "capital_lng": 28.22
+  },
+  {
+    "iso": "KR",
+    "name": "South Korea",
+    "flag": "🇰🇷",
+    "capital_name": "Seoul",
+    "capital_lat": 37.55,
+    "capital_lng": 126.98
+  },
+  {
+    "iso": "SS",
+    "name": "South Sudan",
+    "flag": "🇸🇸",
+    "capital_name": "Juba",
+    "capital_lat": 4.85,
+    "capital_lng": 31.62
+  },
+  {
+    "iso": "ES",
+    "name": "Spain",
+    "flag": "🇪🇸",
+    "capital_name": "Madrid",
+    "capital_lat": 40.4,
+    "capital_lng": -3.68
+  },
+  {
+    "iso": "LK",
+    "name": "Sri Lanka",
+    "flag": "🇱🇰",
+    "capital_name": "Sri Jayawardenepura Kotte",
+    "capital_lat": 6.89,
+    "capital_lng": 79.9
+  },
+  {
+    "iso": "SD",
+    "name": "Sudan",
+    "flag": "🇸🇩",
+    "capital_name": "Khartoum",
+    "capital_lat": 15.6,
+    "capital_lng": 32.53
+  },
+  {
+    "iso": "SR",
+    "name": "Suriname",
+    "flag": "🇸🇷",
+    "capital_name": "Paramaribo",
+    "capital_lat": 5.83,
+    "capital_lng": -55.17
+  },
+  {
+    "iso": "SE",
+    "name": "Sweden",
+    "flag": "🇸🇪",
+    "capital_name": "Stockholm",
+    "capital_lat": 59.33,
+    "capital_lng": 18.05
+  },
+  {
+    "iso": "CH",
+    "name": "Switzerland",
+    "flag": "🇨🇭",
+    "capital_name": "Bern",
+    "capital_lat": 46.92,
+    "capital_lng": 7.47
+  },
+  {
+    "iso": "SY",
+    "name": "Syria",
+    "flag": "🇸🇾",
+    "capital_name": "Damascus",
+    "capital_lat": 33.5,
+    "capital_lng": 36.3
+  },
+  {
+    "iso": "TJ",
+    "name": "Tajikistan",
+    "flag": "🇹🇯",
+    "capital_name": "Dushanbe",
+    "capital_lat": 38.55,
+    "capital_lng": 68.77
+  },
+  {
+    "iso": "TZ",
+    "name": "Tanzania",
+    "flag": "🇹🇿",
+    "capital_name": "Dodoma",
+    "capital_lat": -6.16,
+    "capital_lng": 35.75
+  },
+  {
+    "iso": "TH",
+    "name": "Thailand",
+    "flag": "🇹🇭",
+    "capital_name": "Bangkok",
+    "capital_lat": 13.75,
+    "capital_lng": 100.52
+  },
+  {
+    "iso": "TL",
+    "name": "Timor-Leste",
+    "flag": "🇹🇱",
+    "capital_name": "Dili",
+    "capital_lat": -8.58,
+    "capital_lng": 125.6
+  },
+  {
+    "iso": "TG",
+    "name": "Togo",
+    "flag": "🇹🇬",
+    "capital_name": "Lomé",
+    "capital_lat": 6.14,
+    "capital_lng": 1.21
+  },
+  {
+    "iso": "TO",
+    "name": "Tonga",
+    "flag": "🇹🇴",
+    "capital_name": "Nuku'alofa",
+    "capital_lat": -21.13,
+    "capital_lng": -175.2
+  },
+  {
+    "iso": "TT",
+    "name": "Trinidad and Tobago",
+    "flag": "🇹🇹",
+    "capital_name": "Port of Spain",
+    "capital_lat": 10.65,
+    "capital_lng": -61.52
+  },
+  {
+    "iso": "TN",
+    "name": "Tunisia",
+    "flag": "🇹🇳",
+    "capital_name": "Tunis",
+    "capital_lat": 36.8,
+    "capital_lng": 10.18
+  },
+  {
+    "iso": "TR",
+    "name": "Türkiye",
+    "flag": "🇹🇷",
+    "capital_name": "Ankara",
+    "capital_lat": 39.93,
+    "capital_lng": 32.87
+  },
+  {
+    "iso": "TM",
+    "name": "Turkmenistan",
+    "flag": "🇹🇲",
+    "capital_name": "Ashgabat",
+    "capital_lat": 37.95,
+    "capital_lng": 58.38
+  },
+  {
+    "iso": "TV",
+    "name": "Tuvalu",
+    "flag": "🇹🇻",
+    "capital_name": "Funafuti",
+    "capital_lat": -8.52,
+    "capital_lng": 179.22
+  },
+  {
+    "iso": "UG",
+    "name": "Uganda",
+    "flag": "🇺🇬",
+    "capital_name": "Kampala",
+    "capital_lat": 0.32,
+    "capital_lng": 32.55
+  },
+  {
+    "iso": "UA",
+    "name": "Ukraine",
+    "flag": "🇺🇦",
+    "capital_name": "Kyiv",
+    "capital_lat": 50.43,
+    "capital_lng": 30.52
+  },
+  {
+    "iso": "AE",
+    "name": "United Arab Emirates",
+    "flag": "🇦🇪",
+    "capital_name": "Abu Dhabi",
+    "capital_lat": 24.47,
+    "capital_lng": 54.37
+  },
+  {
+    "iso": "GB",
+    "name": "United Kingdom",
+    "flag": "🇬🇧",
+    "capital_name": "London",
+    "capital_lat": 51.5,
+    "capital_lng": -0.08
+  },
+  {
+    "iso": "US",
+    "name": "United States",
+    "flag": "🇺🇸",
+    "capital_name": "Washington, D.C.",
+    "capital_lat": 38.89,
+    "capital_lng": -77.05
+  },
+  {
+    "iso": "UY",
+    "name": "Uruguay",
+    "flag": "🇺🇾",
+    "capital_name": "Montevideo",
+    "capital_lat": -34.85,
+    "capital_lng": -56.17
+  },
+  {
+    "iso": "UZ",
+    "name": "Uzbekistan",
+    "flag": "🇺🇿",
+    "capital_name": "Tashkent",
+    "capital_lat": 41.32,
+    "capital_lng": 69.25
+  },
+  {
+    "iso": "VU",
+    "name": "Vanuatu",
+    "flag": "🇻🇺",
+    "capital_name": "Port Vila",
+    "capital_lat": -17.73,
+    "capital_lng": 168.32
+  },
+  {
+    "iso": "VA",
+    "name": "Vatican City",
+    "flag": "🇻🇦",
+    "capital_name": "Vatican City",
+    "capital_lat": 41.9,
+    "capital_lng": 12.45
+  },
+  {
+    "iso": "VE",
+    "name": "Venezuela",
+    "flag": "🇻🇪",
+    "capital_name": "Caracas",
+    "capital_lat": 10.48,
+    "capital_lng": -66.87
+  },
+  {
+    "iso": "VN",
+    "name": "Vietnam",
+    "flag": "🇻🇳",
+    "capital_name": "Hanoi",
+    "capital_lat": 21.03,
+    "capital_lng": 105.85
+  },
+  {
+    "iso": "YE",
+    "name": "Yemen",
+    "flag": "🇾🇪",
+    "capital_name": "Sana'a",
+    "capital_lat": 15.37,
+    "capital_lng": 44.19
+  },
+  {
+    "iso": "ZM",
+    "name": "Zambia",
+    "flag": "🇿🇲",
+    "capital_name": "Lusaka",
+    "capital_lat": -15.42,
+    "capital_lng": 28.28
+  },
+  {
+    "iso": "ZW",
+    "name": "Zimbabwe",
+    "flag": "🇿🇼",
+    "capital_name": "Harare",
+    "capital_lat": -17.82,
+    "capital_lng": 31.03
+  }
+]

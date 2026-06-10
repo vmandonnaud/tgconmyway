@@ -1,0 +1,15 @@
+# Template for android/key.properties.
+#
+# Local usage: copy this file to android/key.properties, then fill in the real
+# values from the team password manager (never commit the real file — it is
+# gitignored at the repo root).
+#
+# CI usage: scripts/ci/android_prepare_signing.sh materializes android/key.properties
+# from GitLab CI variables ($ANDROID_KEYSTORE_PASSWORD, $ANDROID_KEY_PASSWORD,
+# $ANDROID_KEY_ALIAS) and copies $ANDROID_KEYSTORE_FILE to android/upload.keystore.
+#
+# storeFile is relative to android/key.properties' directory (android/).
+storePassword=<fill-from-team-password-manager>
+keyPassword=<fill-from-team-password-manager>
+keyAlias=upload
+storeFile=../upload.keystore

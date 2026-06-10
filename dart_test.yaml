@@ -1,0 +1,28 @@
+# Declared tags — surfaces a lint warning if a test uses an undeclared tag.
+# `emulator` marks tests that require a running Firebase Emulator Suite at
+# the host:ports configured by `firebase.json`. Run them with:
+#   flutter test integration_test/ -d <simulator-id> \
+#     --tags emulator --dart-define=USE_FIREBASE_EMULATOR=true
+# against `firebase emulators:start --project omw-ec087`.
+tags:
+  emulator:
+    description: "Tests requiring the Firebase Emulator Suite on the host."
+  golden:
+    description: "Widget-golden tests via golden_toolkit. Skipped by default
+      because cross-platform pixel rendering is non-deterministic (dev Mac
+      macOS Skia renders differ from CI docker Linux Skia renders by
+      ~4% anti-aliasing/subpixel). Run locally for visual-regression
+      review via `flutter test --tags golden`; regenerate baselines via
+      `flutter test --tags golden --update-goldens`. Baselines live next
+      to their tests and reflect the author's dev-machine rendering."
+    skip: "Opt-in only — run explicitly with --tags golden locally.
+      CI skips to avoid cross-platform pixel-diff flakes."
+  store_screenshots:
+    description: "Deterministic App Store Connect / Play Store screenshot
+      goldens at device resolutions (1290x2796 for 6.7\" iPhone). NOT run
+      by default — regenerate on demand before each release via
+      `flutter test test/goldens/store_screenshots/ --tags store_screenshots
+      --update-goldens`, then copy PNGs into `ios/fastlane/screenshots/`
+      via `scripts/export_store_screenshots.sh`."
+    skip: "Opt-in only — run explicitly with --tags store_screenshots
+      when regenerating ASC/Play screenshots before a release."

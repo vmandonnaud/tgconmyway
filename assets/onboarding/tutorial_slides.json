@@ -1,0 +1,26 @@
+[
+  {
+    "title": "What is an Impact Program?",
+    "body": "An impact program is a structured set of actions, events or initiatives tied to real-world change. It can be run by one person or a whole organization.",
+    "gradient": "indigo",
+    "icon": "info"
+  },
+  {
+    "title": "Create Actions",
+    "body": "Break your program into specific actions — tasks, events, workshops or funding asks. Others in your network can join, take them up, or contribute.",
+    "gradient": "forest",
+    "icon": "check"
+  },
+  {
+    "title": "Build Your Network",
+    "body": "Invite collaborators, connect with local leaders, and use the Feed to post needs and offers. OMW surfaces the right people for your work.",
+    "gradient": "rust",
+    "icon": "users"
+  },
+  {
+    "title": "Track Your Impact",
+    "body": "Earn points and badges as your actions complete, your network grows, and your programs deliver. Your impact ledger is yours, always.",
+    "gradient": "amber",
+    "icon": "sparkle"
+  }
+]

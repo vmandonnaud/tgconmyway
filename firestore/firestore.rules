@@ -1,0 +1,663 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    // Phase 10: App Check gate. Clients must attach a valid App Check token
+    // (DeviceCheck/App Attest on Apple, Play Integrity on Android, or the
+    // debug provider behind --dart-define=USE_APP_CHECK_DEBUG=true).
+    //
+    // NOTE — staged rollout: this helper is defined and applied to new
+    // Phase 10 collections (`persons/*/fcm_tokens`). It is NOT YET applied
+    // to existing Phase 1–9 collections because `@firebase/rules-unit-
+    // testing@4.0.1` (currently pinned in functions/package.json) cannot
+    // mock `request.app`, which means any gated rule fails in the existing
+    // `functions/test/emulator_smoke.js` regression. Phase 4's rules
+    // regression suite (tasks 4.1–4.2) upgrades the library (or replaces
+    // the smoke test outright with a Jest rules-unit-testing harness that
+    // emits a mock App Check token) and adds `&& hasAppCheck()` to every
+    // client-facing rule in the same commit. Firebase console enforcement
+    // is flipped ON in task 4.16 after a 48h TestFlight + Play Internal
+    // soak.
+    //
+    // The six reference collections below (sdgs/countries/international_
+    // days/badge_rules/funders/opportunities) and the `legal/*` Phase 10
+    // collection are intentionally exempt from App Check: they are read
+    // pre-auth by the onboarding splash before an App Check token can be
+    // minted reliably on cold start.
+    function hasAppCheck() { return request.app != null; }
+    function isSelf(field) {
+      return isSignedIn() && resource.data[field] == uid();
+    }
+    function willBeSelf(field) {
+      return isSignedIn() && request.resource.data[field] == uid();
+    }
+    // Phase 10.4: visibility model unified across Action / Ask / Program to
+    // ('network' | 'country' | 'global'). `country` and `global` are both
+    // openly discoverable to any signed-in viewer (the country-vs-viewer
+    // match is a query-side concern, not a security boundary). `network`
+    // items are owner-readable only until the next bundle wires connection-
+    // gated reads.
+    function isDiscoverable() {
+      return resource.data.visibility == 'country'
+        || resource.data.visibility == 'global';
+    }
+    // Phase 10.4 bundle 5: gates `visibility == 'network'` reads on Action /
+    // Ask / Program. Cost: up to TWO Firestore get() calls per evaluated rule
+    // (one per direction). Connection doc id is the deterministic
+    // `${requesterUid}_${recipientUid}` pair — see ConnectionRepository._idFor.
+    function existsAcceptedConnection(uidA, uidB) {
+      return (
+        exists(/databases/$(database)/documents/connections/$(uidA + '_' + uidB))
+        && get(/databases/$(database)/documents/connections/$(uidA + '_' + uidB)).data.status == 'accepted'
+      ) || (
+        exists(/databases/$(database)/documents/connections/$(uidB + '_' + uidA))
+        && get(/databases/$(database)/documents/connections/$(uidB + '_' + uidA)).data.status == 'accepted'
+      );
+    }
+    // Org-management feature — true iff the signed-in caller holds an active
+    // founder/admin membership in `orgId`. Used by `memberships` read rule so
+    // admins can see their org's roster + pending join requests. Cost: one
+    // exists() + two get() per evaluated row (mirrors existsAcceptedConnection
+    // and the action-create org-affiliation check at firestore.rules:236).
+    function isOrgManager(orgId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/memberships/$(uid() + '_' + orgId))
+        && get(/databases/$(database)/documents/memberships/$(uid() + '_' + orgId)).data.status == 'active'
+        && get(/databases/$(database)/documents/memberships/$(uid() + '_' + orgId)).data.role in ['founder', 'admin'];
+    }
+    // Org-membership arc — true iff the caller holds ANY active membership in
+    // `orgId` (any role). Lets active members read the active roster while
+    // pending join requests stay manager-only. Cost: one exists() + one get().
+    function isActiveOrgMember(orgId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/memberships/$(uid() + '_' + orgId))
+        && get(/databases/$(database)/documents/memberships/$(uid() + '_' + orgId)).data.status == 'active';
+    }
+    function isActive() {
+      return resource.data.status == 'active';
+    }
+    function onlyFields(allowed) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowed);
+    }
+    // True iff `field` (a list) gained exactly the single element `value`
+    // and lost nothing — used for participant-join writes.
+    function listAddedExactly(field, value) {
+      return request.resource.data[field].size() == resource.data[field].size() + 1
+        && (value in request.resource.data[field])
+        && !(value in resource.data[field]);
+    }
+    // True iff `field` (a list) lost exactly the single element `value`
+    // and gained nothing — used for participant-leave writes.
+    function listRemovedExactly(field, value) {
+      return request.resource.data[field].size() == resource.data[field].size() - 1
+        && !(value in request.resource.data[field])
+        && (value in resource.data[field]);
+    }
+
+    // ──────────── Reference collections: public read, admin-only write ────────────
+    match /sdgs/{doc}                { allow read: if true;  allow write: if false; }
+    match /countries/{doc}           { allow read: if true;  allow write: if false; }
+    match /badge_rules/{doc}         { allow read: if true;  allow write: if false; }
+    match /funders/{doc}             { allow read: if true;  allow write: if false; }
+    match /opportunities/{doc}       { allow read: if true;  allow write: if false; }
+
+    // Phase 11 Bundle 4B — internationalDays.participants. Read public; write
+    // ONLY via joinIntlDay / submitIntlDayAction callables and the extended
+    // onActionComplete trigger (admin SDK, bypass rules).
+    match /international_days/{dayId} {
+      allow read: if true;
+      allow write: if false;
+      match /participants/{uid} {
+        allow read: if true;
+        allow create, update, delete: if false;
+      }
+    }
+
+    // ──────────── Person: doc id = uid, self-write, public read ────────────
+    match /persons/{personId} {
+      allow read: if true;
+      allow create: if isSignedIn() && personId == uid()
+        && request.resource.data.id == uid();
+      // Phase 6.1: `completeOnboarding` and any future write that touches
+      // `onboarded`, `visibility`, `created_at`, or `id` goes through the
+      // Cloud Functions v2 callable of the same name, which uses the admin
+      // SDK and bypasses these rules. The client update path is restricted
+      // to profile-edit fields only (name, role, bio, sectors, sdgs,
+      // location, last_active) — privileged onboarding/visibility/timestamp
+      // fields are server-only.
+      allow update: if isSignedIn() && personId == uid()
+        && onlyFields(['name','role','stakeholder_type','bio','sectors',
+                       'sdgs','location','nationality','photo_url',
+                       'gender','birth_year','network_city_id',
+                       'last_active']);
+      allow delete: if false;
+
+      // ──── Phase 10: FCM registration tokens (self read/write only) ────
+      // App Check gated net-new in Phase 10. The legacy smoke test does not
+      // exercise this subcollection, so the gate is safe to enable here
+      // before Phase 4 lands a full regression suite.
+      match /fcm_tokens/{tokenId} {
+        allow read, write: if hasAppCheck()
+          && isSignedIn()
+          && personId == uid();
+      }
+
+      // Phase 11 Bundle 4B — Special-Day badges. Read public; write ONLY by
+      // the awardIntlDayBadges scheduled function (admin SDK, bypasses
+      // rules). The badge id is the BadgeRule.id, so doc-id collisions
+      // guarantee one row per (person, badge).
+      match /badges/{badgeId} {
+        allow read: if true;
+        allow create, update, delete: if false;
+      }
+
+      // v12 Phase 2 (D6) — Pass / dismissed suggestions. Doc id == `${kind}:${id}`.
+      // Owner read + write only; getSuggestions (admin SDK) also reads these to
+      // exclude already-dismissed candidates.
+      match /dismissed_suggestions/{key} {
+        allow read, write: if isSignedIn() && personId == uid();
+      }
+    }
+
+    // ──────────── Organization: read-only in this plan (admin writes deferred) ────────────
+    // Phase 9: `completeOnboarding` creates orgs via the admin SDK when the
+    // user picks "Create a new organization" in onboarding. Client writes
+    // remain closed — the callable is the only legitimate write path.
+    match /organizations/{orgId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ──────────── Membership: server-only writes, owner reads ────────────
+    // Phase 9 relationship_01 — `person_member_of_org`. Doc id is the
+    // deterministic `${uid}_${orgId}` so a single (person, org) edge exists
+    // per pair. Writes happen exclusively from `completeOnboarding`
+    // (admin SDK, bypasses rules). Reads are gated to the member themselves
+    // and, in the future, to anyone who approved the membership.
+    match /memberships/{id} {
+      allow read: if isSignedIn() && (
+        isSelf('person_id')
+        || isSelf('approved_by_person_id')
+        || isOrgManager(resource.data.org_id)
+        || (
+          resource.data.status == 'active'
+          && isActiveOrgMember(resource.data.org_id)
+        )
+      );
+      allow write: if false;
+    }
+
+    // ──────────── Program: creator-owned writes, country|global|network reads ────────────
+    // `network`-visibility programs are readable only by the creator and any
+    // person with an accepted Connection (relationship_13) to the creator.
+    match /programs/{id} {
+      allow read: if isDiscoverable()
+        || isSelf('created_by_person_id')
+        || (
+          isSignedIn()
+          && resource.data.visibility == 'network'
+          && existsAcceptedConnection(uid(), resource.data.created_by_person_id)
+        );
+      allow create: if willBeSelf('created_by_person_id');
+      allow update, delete: if isSelf('created_by_person_id');
+
+      // Phase 11 Bundle 4C — Project Team subcollection. Read public so
+      // any signed-in viewer can render the team list on Program Detail.
+      // Writes admin-only via addProgramMember / updateProgramMember /
+      // removeProgramMember callables (creator-guarded inside the
+      // callable, NOT in this rule).
+      match /members/{memberUid} {
+        allow read: if true;
+        allow create, update, delete: if false;
+      }
+    }
+
+    // ──────────── Action: person-owner-owned writes, country|global reads ────────────
+    // Non-owner participants may add/remove themselves from `participant_ids`
+    // (and bump `updated_at`). Any other update is owner-only.
+    // Read allowed for: discoverable (country|global) visibility, owner, or
+    // any participant (needed for the Ongoing Projects → Participating tab,
+    // which queries `participant_ids arrayContains uid` and returns the
+    // caller's own network-only participations too).
+    match /actions/{id} {
+      allow read: if isDiscoverable()
+        || isSelf('owner_person_id')
+        || (isSignedIn() && uid() in resource.data.participant_ids)
+        || (
+          isSignedIn()
+          && resource.data.visibility == 'network'
+          && existsAcceptedConnection(uid(), resource.data.owner_person_id)
+        );
+      // v12 Phase 1 (D3) — validate the extended type enum and, when the
+      // action anchors to a map Place (`place_id != null`), require the caller
+      // own or manage that place. The cross-doc get() runs ONLY when place_id
+      // is present + non-null (short-circuit) so ordinary creates pay no read.
+      //
+      // Affiliate-actions feature — org/program affiliation is write-validated
+      // here. When `owner_org_id` is set, the caller must hold an active
+      // founder/admin membership in that org (deterministic membership doc id
+      // `${uid}_${orgId}`). When `program_id` is set, `owner_org_id` must also
+      // be set AND must equal the program's `owner_org_id` (consistency
+      // invariant — blocks stamping a program from one org while claiming a
+      // different org, and blocks program-only stamps). Each get() is gated by
+      // a null short-circuit so personal actions pay no extra read.
+      allow create: if willBeSelf('owner_person_id')
+        && request.resource.data.type in ['task','event','intro','translation',
+              'research','webinar','workshop','field_report','funding_ask',
+              'pledge','policy']
+        && (
+          !('place_id' in request.resource.data)
+          || request.resource.data.place_id == null
+          || uid() == get(/databases/$(database)/documents/places/$(request.resource.data.place_id)).data.owner_person_id
+          || (uid() in get(/databases/$(database)/documents/places/$(request.resource.data.place_id)).data.get('manager_person_ids', []))
+        )
+        && (
+          !('owner_org_id' in request.resource.data)
+          || request.resource.data.owner_org_id == null
+          || (
+            get(/databases/$(database)/documents/memberships/$(uid() + '_' + request.resource.data.owner_org_id)).data.status == 'active'
+            && get(/databases/$(database)/documents/memberships/$(uid() + '_' + request.resource.data.owner_org_id)).data.role in ['founder', 'admin']
+          )
+        )
+        && (
+          !('program_id' in request.resource.data)
+          || request.resource.data.program_id == null
+          || (
+            request.resource.data.owner_org_id != null
+            && get(/databases/$(database)/documents/programs/$(request.resource.data.program_id)).data.owner_org_id == request.resource.data.owner_org_id
+          )
+        );
+      // Phase 11 Bundle 3B — non-owner self-add/remove also touches
+      // `participants_meta.<uid>` (a sub-path write). Firestore rules'
+      // affectedKeys() reports `participants_meta` as a top-level affected
+      // key, so it must be in the onlyFields allowlist. The
+      // listAddedExactly/listRemovedExactly check on participant_ids still
+      // gates the request.
+      allow update: if isSelf('owner_person_id')
+        || (
+          isSignedIn()
+          && onlyFields(['participant_ids', 'participants_meta', 'updated_at'])
+          && (
+            listAddedExactly('participant_ids', uid())
+            || listRemovedExactly('participant_ids', uid())
+          )
+        );
+      allow delete: if isSelf('owner_person_id');
+
+      // Phase 11 Bundle 3B — auto-removal audit subcollection. Read for the
+      // expired participant themselves, the action owner, or any current
+      // participant of the parent action. Writes admin-only via the
+      // expireActionParticipants scheduled function.
+      match /events/{eventId} {
+        allow read: if isSignedIn() && (
+          resource.data.participant_uid == uid()
+          || get(/databases/$(database)/documents/actions/$(id)).data.owner_person_id == uid()
+          || (uid() in get(/databases/$(database)/documents/actions/$(id)).data.participant_ids)
+        );
+        allow write: if false;
+      }
+
+      // v12 Phase 1 (D5) — verifier verdicts. Doc id == verifier uid. Public
+      // read; writes ONLY via the confirmActionCompletion callable (admin SDK,
+      // which checks the caller is in the action's verifier_uids).
+      match /verifications/{verifierUid} {
+        allow read: if true;
+        allow create, update, delete: if false;
+      }
+    }
+
+    // ──────────── Ask: author-owned writes, status=open|fulfilled + country|global reads ─────
+    // The schema uses status='open' for live asks (not 'active'); read-gate
+    // accordingly. Author always reads. Trigger / callable updates to
+    // response_count and spawned_action_ids run via admin SDK and bypass
+    // these rules.
+    match /asks/{id} {
+      allow read: if isSelf('author_person_id')
+        || (
+          isDiscoverable()
+          && (
+            resource.data.status == 'open'
+            || resource.data.status == 'fulfilled'
+          )
+        )
+        || (
+          isSignedIn()
+          && resource.data.visibility == 'network'
+          && (
+            resource.data.status == 'open'
+            || resource.data.status == 'fulfilled'
+          )
+          && existsAcceptedConnection(uid(), resource.data.author_person_id)
+        )
+        // Phase 11 Bundle 3A: 'local' visibility — readable to any signed-in
+        // viewer whose persons/{uid}.location.city_id matches the ask's
+        // location.city_id. One extra get() per evaluated rule; queries are
+        // capped at 50 rows in `streamFeedAsks(local)` so the get cost is
+        // amortised. The author always reads via the isSelf() branch above.
+        || (
+          isSignedIn()
+          && resource.data.visibility == 'local'
+          && (
+            resource.data.status == 'open'
+            || resource.data.status == 'fulfilled'
+          )
+          && resource.data.location.city_id ==
+             get(/databases/$(database)/documents/persons/$(uid())).data.location.city_id
+        );
+      allow create: if willBeSelf('author_person_id');
+      allow update, delete: if isSelf('author_person_id');
+
+      // Per-uid response message subcollection. Server-only writes via
+      // respondToAsk callable. Reads: responder sees their own row; ask
+      // author sees all rows via an explicit get() on the parent ask doc.
+      match /responses/{responderUid} {
+        allow read: if isSignedIn() && (
+          responderUid == uid()
+          || get(/databases/$(database)/documents/asks/$(id)).data.author_person_id == uid()
+        );
+        allow write: if false;
+      }
+    }
+
+    // ──────────── FundraisingCampaign: creator-owned writes, active reads ────────────
+    match /fundraising_campaigns/{id} {
+      allow read: if isActive() || isSelf('created_by_person_id');
+      allow create: if willBeSelf('created_by_person_id');
+      allow update, delete: if isSelf('created_by_person_id');
+    }
+
+    // ──────────── Donation: donor creates own, reads self only ────────────
+    match /donations/{id} {
+      allow read: if isSelf('donor_person_id');
+      allow create: if willBeSelf('donor_person_id');
+      allow update, delete: if false;
+    }
+
+    // ──────────── Report: reporter creates, reporter reads own ────────────
+    // Phase 10: reporter may read their own submitted reports (status +
+    // moderator decision). Moderator writes go through the `moderateReport`
+    // callable (admin SDK, bypasses rules).
+    match /reports/{id} {
+      allow create: if willBeSelf('reporter_person_id');
+      allow read: if isSelf('reporter_person_id');
+      allow update, delete: if false;
+    }
+
+    // ──────────── Review: reviewer creates/updates, public read ────────────
+    // Doc id MUST be `${uid}_${actionId}` so the schema's
+    // one-review-per-person-per-action constraint is enforced by Firestore.
+    // Reviewer must be a participant in the action and the action must be
+    // already `completed` at create-time.
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if willBeSelf('reviewer_person_id')
+        && id == uid() + '_' + request.resource.data.action_id
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && get(/databases/$(database)/documents/actions/$(request.resource.data.action_id)).data.status == 'completed'
+        && (uid() in get(/databases/$(database)/documents/actions/$(request.resource.data.action_id)).data.participant_ids);
+      allow update: if isSelf('reviewer_person_id')
+        && onlyFields(['rating', 'text', 'updated_at']);
+      allow delete: if isSelf('reviewer_person_id');
+    }
+
+    // ──────────── Endorsement: sender-owned writes, public read ────────────
+    // Prerequisite (schema relationship 12): an accepted Connection must
+    // exist between sender and recipient (in either direction). Doc id is
+    // deterministic `${requester}_${recipient}` so we look up both sides.
+    match /endorsements/{id} {
+      allow read: if true;
+      allow create: if willBeSelf('from_person_id')
+        && uid() != request.resource.data.to_person_id
+        && (
+          (
+            exists(/databases/$(database)/documents/connections/$(uid() + '_' + request.resource.data.to_person_id))
+            && get(/databases/$(database)/documents/connections/$(uid() + '_' + request.resource.data.to_person_id)).data.status == 'accepted'
+          )
+          || (
+            exists(/databases/$(database)/documents/connections/$(request.resource.data.to_person_id + '_' + uid()))
+            && get(/databases/$(database)/documents/connections/$(request.resource.data.to_person_id + '_' + uid())).data.status == 'accepted'
+          )
+        );
+      allow update, delete: if isSelf('from_person_id');
+    }
+
+    // ──────────── Connection: requester creates, recipient accepts ────────
+    // Doc id MUST be `${requester_person_id}_${recipient_person_id}`.
+    // The recipient may transition pending → accepted|declined; the
+    // requester may withdraw a pending request. Reads: either party always,
+    // and any signed-in user once status == 'accepted' (so endorsements
+    // and the network screen can verify accepted edges).
+    match /connections/{id} {
+      // Doc id is the deterministic `${requesterUid}_${recipientUid}` pair and
+      // Firebase Auth uids are alphanumeric (no '_'), so `id.split('_')` is
+      // exactly the two participant uids. Matching on the id — rather than only
+      // on `resource.data` — lets either party read/listen to their connection
+      // slot even when the document does NOT exist yet (resource == null). This
+      // is required by ConnectionRepository.streamConnectionBetween's
+      // `.doc(id).snapshots()` listener and the pre-create existence `get()`,
+      // both of which probe `${me}_${them}` before any row is written.
+      allow read: if isSignedIn() && (
+        uid() in id.split('_')
+        || isSelf('requester_person_id')
+        || isSelf('recipient_person_id')
+        || resource.data.status == 'accepted'
+      );
+      allow create: if willBeSelf('requester_person_id')
+        && id == request.resource.data.requester_person_id + '_' + request.resource.data.recipient_person_id
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requester_person_id != request.resource.data.recipient_person_id;
+      // Recipient: pending → accepted | declined.
+      allow update: if isSelf('recipient_person_id')
+        && resource.data.status == 'pending'
+        && onlyFields(['status', 'responded_at', 'connected_at', 'updated_at'])
+        && (
+          request.resource.data.status == 'accepted'
+          || request.resource.data.status == 'declined'
+        );
+      // Requester: pending → withdrawn.
+      allow update: if isSelf('requester_person_id')
+        && resource.data.status == 'pending'
+        && onlyFields(['status', 'updated_at'])
+        && request.resource.data.status == 'withdrawn';
+      // Either party may delete: removes/unfriends an accepted edge AND frees
+      // the deterministic id of a terminal (declined/withdrawn) doc so the
+      // pair can re-request. See ConnectionRepository.removeConnection.
+      allow delete: if isSelf('requester_person_id')
+        || isSelf('recipient_person_id');
+    }
+
+    // ──────────── Partnership: callable-only writes, parties + active read ──
+    // Phase 11 Bundle 2A. Doc id is the lexically sorted pair `${min}_${max}`.
+    // All writes route through `requestPartnership` / `respondToPartnership`
+    // callables (admin SDK, bypass rules) so the sorted-pair invariant and
+    // pending → {active|declined|expired} state machine are enforced in one
+    // place. Reads: either party always; any signed-in user once status ==
+    // 'active' (so partner discovery works without exposing pending invites).
+    match /partnerships/{id} {
+      allow read: if isSignedIn() && (
+        isSelf('party_a_uid')
+        || isSelf('party_b_uid')
+        || resource.data.status == 'active'
+      );
+      allow create, update, delete: if false;
+    }
+
+    // ──────────── Request: callable-only writes, requester + target read ────
+    // Phase 11 Bundle 2A. Discriminator-typed inbox (intro / collaboration /
+    // partnership_invite / fund_intro). Like partnerships, all writes route
+    // through `createRequest` / `respondToRequest` so the server enforces
+    // who-can-respond (target_uid) and the state machine.
+    match /requests/{id} {
+      allow read: if isSignedIn() && (
+        isSelf('requester_uid')
+        || isSelf('target_uid')
+      );
+      allow create, update, delete: if false;
+    }
+
+    // ──────────── Invite: callable-only, token IS the secret ────────
+    // Phase 11 Bundle 2B. Doc id is the nanoid token. The token itself
+    // is the secret — anyone who holds it can redeem. Direct client reads
+    // and writes are forbidden; all paths route through `createInvite` /
+    // `redeemInvite` callables which use the admin SDK and bypass these
+    // rules. The inviter MAY read their own invites for an "outgoing
+    // invites" debugging surface (out of v1 UI scope, but the rule is
+    // permissive so a future Phase exposes it without a rules diff).
+    match /invites/{id} {
+      allow read: if isSelf('inviter_uid');
+      allow create, update, delete: if false;
+    }
+
+    // ──────────── Recommendation: callable-only writes, recipient + recommender read ──
+    // Phase 11 Bundle 2C. The Recommend panel calls `sendRecommendations`
+    // (admin SDK, bypass rules) to mint one doc per recipient. Reads:
+    // recipient sees their incoming recs; recommender can audit what they
+    // sent. The recipient may set `viewed_at` via update() when they open
+    // the My Profile History tab so the UI can dim "new" rows. Other
+    // updates and any deletes are forbidden.
+    match /recommendations/{id} {
+      allow read: if isSignedIn() && (
+        isSelf('recipient_uid')
+        || isSelf('recommender_uid')
+      );
+      allow create, delete: if false;
+      allow update: if isSelf('recipient_uid')
+        && onlyFields(['viewed_at']);
+    }
+
+    // ──────────── Inbox-recommendations subcollection: recipient-only read ──
+    // Phase 11 Bundle 2C. Denormalised per-recipient inbox populated by
+    // `onRecommendationCreated`. Reads ONLY by the recipient. Writes ONLY
+    // via the trigger (admin SDK, bypass rules).
+    match /persons/{personId}/inbox_recommendations/{id} {
+      allow read: if isSignedIn() && uid() == personId;
+      allow create, update, delete: if false;
+    }
+
+    // ──────────── Notification: recipient owns privately ────────────
+    // Server creates via admin SDK (bypasses rules). Recipient may read,
+    // mark read/dismissed (only those two fields), and delete (swipe-dismiss).
+    match /notifications/{id} {
+      allow read: if isSelf('recipient_person_id');
+      allow update: if isSelf('recipient_person_id')
+        && onlyFields(['read', 'dismissed']);
+      allow create: if false;
+      allow delete: if isSelf('recipient_person_id');
+    }
+
+    // ──────────── PointsLedger: owner reads, server writes ────────────
+    match /points_ledger/{id} {
+      allow read: if isSelf('person_id');
+      allow write: if false;
+    }
+
+    // ──────────── VerificationRequest: subject creates, subject reads self ────────────
+    match /verification_requests/{id} {
+      allow read: if isSelf('subject_id');
+      allow create: if willBeSelf('subject_id');
+      allow update, delete: if false;
+    }
+
+    // ──────────── Phase 10.4 bundle 5: cities reference collection ────────
+    // Seeded via the admin SDK (`functions/src/seed/run-local.ts`); mirrors
+    // the read-only contract of `countries`. Reads are signed-in only — the
+    // city picker is post-onboarding so there's no pre-auth path.
+    match /cities/{cityId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // ──────────── Phase 10.4 bundle 7: places — user-generated map pins ────
+    // Reads are signed-in only — the impact map renders post-onboarding,
+    // mirroring `cities`. Writes are gated to the `createPlace` callable,
+    // which uses the admin SDK and bypasses these rules. Update and delete
+    // remain server-only for now (moderator path lands in a follow-up).
+    // v12 Phase 1 (D7) — Place is now visibility-aware. Public places are
+    // readable by any signed-in viewer (preserves legacy pins, which carry no
+    // `visibility` field → defaulted to 'public'); private places are readable
+    // only by their owner, creator, or a manager. `.get(key, default)` guards
+    // every optional field so back-compat docs never raise an evaluation error.
+    // Writes stay callable-only (createPlace / requestToJoinPlace /
+    // respondToPlaceJoinRequest, admin SDK).
+    match /places/{placeId} {
+      allow read: if resource.data.get('visibility', 'public') == 'public'
+        || (isSignedIn() && resource.data.get('owner_person_id', '') == uid())
+        || (isSignedIn() && resource.data.get('created_by_person_id', '') == uid())
+        || (isSignedIn() && uid() in resource.data.get('manager_person_ids', []));
+      allow create, update, delete: if false;
+
+      // Place membership edges. Doc id == member uid. Public read so Location
+      // Detail can render the members strip; writes ONLY via the place-join
+      // callables (admin SDK).
+      match /members/{memberUid} {
+        allow read: if true;
+        allow create, update, delete: if false;
+      }
+    }
+
+    // ──────────── Phase 10.4 bundle 8: place_reports ─────────────────────
+    // Reports are written exclusively by the `reportPlace` callable, which
+    // both inserts the doc and increments `places/{id}.report_count` in a
+    // single transaction. Reporters may read their own report rows; nothing
+    // is client-mutable.
+    match /place_reports/{id} {
+      allow read: if isSelf('reporter_person_id');
+      allow create, update, delete: if false;
+    }
+
+    // ──────────── Phase 10: legal documents (public, server-seeded) ────────
+    // Privacy policy + Terms of Service, rendered in-app and linked from
+    // onboarding. Reads are public (no App Check) because the onboarding
+    // splash shows them pre-auth, same rationale as reference collections.
+    match /legal/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ──────────── Phase 10: idempotency markers (server-only) ────────────
+    // Written by `withIdempotency(...)` in functions/src/lib/idempotency.ts
+    // to dedupe trigger re-fires. No client access.
+    match /_processed/{rest=**} {
+      allow read, write: if false;
+    }
+
+    // ──────────── v12 Phase 2 (D7): Communities — editorial, seed-only ──────
+    // Public read so Discover + the community detail screen render. The
+    // collection itself is seed-only (write:false). Membership edges live in
+    // the members subcollection (doc id == member uid); writes route through
+    // joinCommunity / leaveCommunity callables (admin SDK, bypass rules).
+    match /communities/{communityId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+
+      match /members/{memberUid} {
+        allow read: if true;
+        allow create, update, delete: if false;
+      }
+    }
+
+    // ──────────── v12 Phase 2 (D5): Follow — person→org edge ───────────────
+    // CLIENT-WRITABLE, mirroring the connections-create template. Deterministic
+    // id `${follower_person_id}_${org_id}`. Reads: the follower always, plus any
+    // signed-in viewer once active (follower_count / "followed by" surfaces).
+    // Unfollow = owner delete. No updates (the toggle is create / delete only).
+    match /follows/{id} {
+      allow read: if isSignedIn() && (
+        isSelf('follower_person_id')
+        || resource.data.status == 'active'
+      );
+      allow create: if willBeSelf('follower_person_id')
+        && id == request.resource.data.follower_person_id + '_' + request.resource.data.org_id
+        && request.resource.data.status == 'active';
+      allow delete: if isSelf('follower_person_id');
+      allow update: if false;
+    }
+
+    // ──────────── Default deny ────────────
+    match /{document=**} { allow read, write: if false; }
+  }
+}
